@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <title>Book Your Cut 💈</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap');
+
+    :root {
+      --black: #0e0e0e;
+      --surface: #161616;
+      --card: #1e1e1e;
+      --border: #2a2a2a;
+      --red: #e63223;
+      --white: #f0ede8;
+      --muted: #666;
+      --bubble-in: #252525;
+      --bubble-out: #e63223;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Mono', monospace;
+      --safe-top: env(safe-area-inset-top);
+      --safe-bottom: env(safe-area-inset-bottom);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      height: -webkit-fill-available;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    body {
+      color: var(--white);
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      height: -webkit-fill-available;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      padding-top: calc(12px + var(--safe-top));
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .header-info { flex: 1; min-width: 0; }
+
+    .shop-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: var(--white);
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ecc71;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* MESSAGES */
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .messages::-webkit-scrollbar { display: none; }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 80%;
+      gap: 3px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.incoming { align-self: flex-start; }
+    .msg.outgoing { align-self: flex-end; }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .incoming .bubble {
+      background: var(--bubble-in);
+      border-bottom-left-radius: 4px;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .outgoing .bubble {
+      background: var(--bubble-out);
+      border-bottom-right-radius: 4px;
+      color: #fff;
+    }
+
+    .timestamp {
+      font-size: 10px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .outgoing .timestamp { text-align: right; }
+
+    /* TYPING INDICATOR */
+    .typing {
+      display: none;
+      align-self: flex-start;
+      background: var(--bubble-in);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      border-bottom-left-radius: 4px;
+      padding: 12px 16px;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .typing.visible { display: flex; }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      animation: bounce 1.2s infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+
+    /* INPUT AREA */
+    .input-area {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      padding-bottom: calc(10px + var(--safe-bottom));
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    textarea {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 10px 16px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      resize: none;
+      outline: none;
+      max-height: 120px;
+      min-height: 42px;
+      line-height: 1.4;
+      transition: border-color 0.15s;
+      -webkit-appearance: none;
+    }
+
+    textarea::placeholder { color: var(--muted); }
+    textarea:focus { border-color: var(--red); }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--red);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.15s, transform 0.1s;
+      -webkit-appearance: none;
+      touch-action: manipulation;
+    }
+
+    .send-btn:active { transform: scale(0.92); opacity: 0.85; }
+    .send-btn:disabled { opacity: 0.3; }
+
+    .send-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: #fff;
+      transform: translateX(1px);
+    }
+
+    /* POWERED BY */
+    .powered {
+      text-align: center;
+      font-size: 10px;
+      color: #2a2a2a;
+      padding: 4px;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">💈</div>
+    <div class="header-info">
+      <div class="shop-name">Undefeated Barber Co. - Miguel</div>
+      <div class="status-row">
+        <div class="dot"></div>
+        <div class="status-text">BOOKING OPEN</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="messages" id="messages">
+    <div class="typing" id="typing">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-area">
+    <textarea
+      id="input"
+      placeholder="Type a message..."
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="powered">powered by agentic.homie</div>
+</div>
+
+<script>
+  const APPS_SCRIPT_URL = "https://barber-booking-proxy.agentic-homie.workers.dev/";
+
+  let conversationHistory = [];
+  let isTyping = false;
+  let sessionId = "web_" + Date.now();
+
+  // Fix viewport height on mobile keyboards
+  function fixViewport() {
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', vh + 'px');
+  }
+  window.addEventListener('resize', fixViewport);
+  fixViewport();
+
+  // Scroll to bottom when keyboard opens on mobile
+  document.getElementById('input').addEventListener('focus', () => {
+    setTimeout(() => {
+      const messages = document.getElementById('messages');
+      messages.scrollTop = messages.scrollHeight;
+    }, 400);
+  });
+
+  window.onload = () => {
+    setTimeout(() => sendToAgent("__INIT__"), 600);
+  };
+
+  async function sendMessage() {
+    const input = document.getElementById("input");
+    const text = input.value.trim();
+    if (!text || isTyping) return;
+
+    input.value = "";
+    autoResize(input);
+
+    appendMessage("outgoing", text);
+    conversationHistory.push({ role: "user", content: text });
+
+    await sendToAgent(text);
+  }
+
+  async function sendToAgent(userMessage) {
+    setTyping(true);
+    disableSend(true);
+
+    try {
+      const messages = userMessage === "__INIT__"
+        ? [{ role: "user", content: "hi" }]
+        : conversationHistory;
+
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: messages, sessionId: sessionId })
+      });
+
+      const data = await response.json();
+      let reply = data.reply || "Something went wrong. Try again.";
+
+      // Strip data blocks from customer view
+      if (reply.includes("CUSTOMER_MESSAGE:")) {
+        const match = reply.match(/CUSTOMER_MESSAGE:\n([\s\S]*?)---BOOKING_DATA---/);
+        if (match) reply = match[1].trim();
+      }
+      if (reply.includes("---BOOKING_DATA---")) {
+        reply = reply.split("---BOOKING_DATA---")[0].replace("CUSTOMER_MESSAGE:", "").trim();
+      }
+      if (reply.includes("---CANCEL_DATA---")) {
+        reply = reply.split("---CANCEL_DATA---")[0].trim();
+      }
+
+      conversationHistory.push({ role: "assistant", content: data.rawReply || reply });
+
+      setTyping(false);
+      appendMessage("incoming", reply);
+
+    } catch (err) {
+      setTyping(false);
+      appendMessage("incoming", "Connection issue — try again or call the shop directly.");
+      console.error(err);
+    }
+
+    disableSend(false);
+  }
+
+  function appendMessage(type, text) {
+    const messages = document.getElementById("messages");
+    const typing = document.getElementById("typing");
+
+    const msg = document.createElement("div");
+    msg.className = "msg " + type;
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+
+    const time = document.createElement("div");
+    time.className = "timestamp";
+    time.textContent = getTime();
+
+    msg.appendChild(bubble);
+    msg.appendChild(time);
+    messages.insertBefore(msg, typing);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function setTyping(show) {
+    isTyping = show;
+    const typing = document.getElementById("typing");
+    const messages = document.getElementById("messages");
+    typing.classList.toggle("visible", show);
+    if (show) messages.scrollTop = messages.scrollHeight;
+  }
+
+  function disableSend(disabled) {
+    document.getElementById("sendBtn").disabled = disabled;
+  }
+
+  function getTime() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function handleKey(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function autoResize(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 120) + "px";
+  }
+</script>
+
+</body>
+</html>
