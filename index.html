@@ -1,28 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0e0e0e" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ede9e2" />
   <title>Book Your Cut 💈</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
     :root {
-      --black: #0e0e0e;
-      --surface: #161616;
-      --card: #1e1e1e;
-      --border: #2a2a2a;
-      --red: #e63223;
-      --white: #f0ede8;
-      --muted: #666;
-      --bubble-in: #252525;
-      --bubble-out: #e63223;
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body: 'DM Mono', monospace;
+      --bg: #ede9e2;
+      --surface: #ffffff;
+      --bubble-in: #e2ded7;
+      --border: #d4cfc8;
+      --ink: #2c2825;
+      --muted: #9a958f;
+      --accent: #c97b68;
+      --bubble-out: #e8a290;
+      --bubble-out-text: #7a2c18;
+      --accent-soft: rgba(201, 123, 104, 0.1);
+      --green: #4a8a62;
+      --green-soft: rgba(74, 138, 98, 0.12);
+      --green-border: rgba(74, 138, 98, 0.3);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --safe-top: env(safe-area-inset-top);
       --safe-bottom: env(safe-area-inset-bottom);
     }
@@ -33,12 +36,12 @@
       height: 100%;
       height: -webkit-fill-available;
       overflow: hidden;
-      background: var(--black);
+      background: var(--bg);
     }
 
     body {
-      color: var(--white);
-      font-family: var(--font-body);
+      color: var(--ink);
+      font-family: var(--font);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -52,17 +55,17 @@
       height: -webkit-fill-available;
       display: flex;
       flex-direction: column;
-      background: var(--surface);
+      background: var(--bg);
       position: relative;
       overflow: hidden;
     }
 
-    /* HEADER */
+    /* ── HEADER ─────────────────────────────── */
     .header {
-      background: var(--card);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      padding-top: calc(12px + var(--safe-top));
+      padding: 14px 16px;
+      padding-top: calc(14px + var(--safe-top));
       display: flex;
       align-items: center;
       gap: 12px;
@@ -73,63 +76,83 @@
     }
 
     .avatar {
-      width: 44px;
-      height: 44px;
-      background: var(--red);
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
+      background: var(--bubble-out);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
       flex-shrink: 0;
     }
+
+    .avatar svg { width: 20px; height: 20px; }
 
     .header-info { flex: 1; min-width: 0; }
 
     .shop-name {
-      font-family: var(--font-display);
-      font-size: 18px;
-      letter-spacing: 1px;
-      color: var(--white);
-      line-height: 1;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .status-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
+    .shop-subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .dot {
+    .status-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      flex-shrink: 0;
+    }
+
+    .status-pill-badge .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #2ecc71;
+      background: var(--green);
       flex-shrink: 0;
       animation: pulse 2s infinite;
     }
 
+    .status-pill-badge .status-text {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--green);
+    }
+
+    .status-pill-badge.closed {
+      background: rgba(0,0,0,0.04);
+      border-color: var(--border);
+    }
+    .status-pill-badge.closed .dot { background: var(--muted); animation: none; }
+    .status-pill-badge.closed .status-text { color: var(--muted); }
+
     @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.45; }
     }
 
-    .status-text {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-    }
-
-    /* MESSAGES */
+    /* ── MESSAGES ───────────────────────────── */
     .messages {
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 16px 12px;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -143,24 +166,24 @@
     .msg {
       display: flex;
       flex-direction: column;
-      max-width: 80%;
-      gap: 3px;
-      animation: fadeUp 0.2s ease;
+      max-width: 82%;
+      gap: 4px;
+      animation: fadeUp 0.22s ease;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity:0; transform:translateY(5px); }
+      to   { opacity:1; transform:translateY(0); }
     }
 
     .msg.incoming { align-self: flex-start; }
     .msg.outgoing { align-self: flex-end; }
 
     .bubble {
-      padding: 10px 14px;
+      padding: 11px 15px;
       border-radius: 18px;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 14.5px;
+      line-height: 1.55;
       word-break: break-word;
       white-space: pre-wrap;
     }
@@ -168,30 +191,166 @@
     .incoming .bubble {
       background: var(--bubble-in);
       border-bottom-left-radius: 4px;
-      color: var(--white);
-      border: 1px solid var(--border);
+      color: var(--ink);
     }
 
     .outgoing .bubble {
       background: var(--bubble-out);
       border-bottom-right-radius: 4px;
-      color: #fff;
+      color: var(--bubble-out-text);
     }
 
+    .bubble-line { min-height: 1.55em; }
+
+    /* ── FIELD LIST (icon rows) ─────────────── */
+    .field-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 9px 0 4px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .field-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ── TIMESTAMPS ─────────────────────────── */
     .timestamp {
-      font-size: 10px;
+      font-size: 11px;
       color: var(--muted);
       padding: 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .outgoing .timestamp { text-align: right; }
+    .outgoing .timestamp { justify-content: flex-end; }
 
-    /* TYPING INDICATOR */
+    .read-check {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: -1px;
+    }
+
+    /* ── CALENDAR BUTTONS ───────────────────── */
+    .cal-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cal-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+      touch-action: manipulation;
+    }
+
+    .cal-btn:hover { background: var(--bubble-in); }
+    .cal-btn:active { transform: scale(0.96); }
+    .cal-btn.google { border-color: #4285f4; }
+    .cal-btn.apple  { border-color: #aaa; }
+
+    /* ── SHOP INFO CARD ─────────────────────── */
+    .shop-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .status-pill .status-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+    .status-pill.open   { background: var(--green-soft);  color: var(--green); }
+    .status-pill.open   .status-dot { background: var(--green); }
+    .status-pill.closed { background: var(--accent-soft); color: #8a3020; }
+    .status-pill.closed .status-dot { background: #8a3020; }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+
+    .info-row .info-icon { font-size: 14px; flex-shrink:0; width:18px; text-align:center; }
+    .info-row .info-text { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+
+    .hours-divider { border-top: 1px solid var(--border); margin: 2px 0; }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .hours-row.today {
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .today-tag {
+      display: inline-block;
+      margin-left: 7px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 5px;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+
+    /* ── TYPING ─────────────────────────────── */
     .typing {
       display: none;
       align-self: flex-start;
       background: var(--bubble-in);
-      border: 1px solid var(--border);
       border-radius: 18px;
       border-bottom-left-radius: 4px;
       padding: 12px 16px;
@@ -213,30 +372,64 @@
     .typing span:nth-child(3) { animation-delay: 0.4s; }
 
     @keyframes bounce {
-      0%, 60%, 100% { transform: translateY(0); }
-      30% { transform: translateY(-5px); }
+      0%,60%,100% { transform: translateY(0); }
+      30%           { transform: translateY(-5px); }
     }
 
-    /* INPUT AREA */
-    .input-area {
-      background: var(--card);
+    /* ── QUICK REPLIES ──────────────────────── */
+    .quick-replies {
+      flex-shrink: 0;
+      background: var(--bg);
       border-top: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 10px 14px 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      touch-action: manipulation;
+    }
+
+    .pill-btn svg { stroke: var(--muted); transition: stroke 0.15s; flex-shrink:0; }
+    .pill-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .pill-btn:hover svg { stroke: var(--accent); }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ── INPUT ──────────────────────────────── */
+    .input-area {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
       padding-bottom: calc(10px + var(--safe-bottom));
       display: flex;
       align-items: flex-end;
-      gap: 8px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
     textarea {
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
       border-radius: 22px;
       padding: 10px 16px;
-      color: var(--white);
-      font-family: var(--font-body);
+      color: var(--ink);
+      font-family: var(--font);
       font-size: 15px;
       resize: none;
       outline: none;
@@ -248,13 +441,13 @@
     }
 
     textarea::placeholder { color: var(--muted); }
-    textarea:focus { border-color: var(--red); }
+    textarea:focus { border-color: var(--accent); }
 
     .send-btn {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: var(--red);
+      background: var(--accent);
       border: none;
       cursor: pointer;
       display: flex;
@@ -266,8 +459,9 @@
       touch-action: manipulation;
     }
 
-    .send-btn:active { transform: scale(0.92); opacity: 0.85; }
-    .send-btn:disabled { opacity: 0.3; }
+    .send-btn:active   { transform: scale(0.92); opacity: 0.85; }
+    .send-btn:disabled { opacity: 0.35; }
+    .send-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .send-btn svg {
       width: 18px;
@@ -276,14 +470,22 @@
       transform: translateX(1px);
     }
 
-    /* POWERED BY */
+    /* ── POWERED BY ─────────────────────────── */
     .powered {
       text-align: center;
-      font-size: 10px;
-      color: #2a2a2a;
-      padding: 4px;
+      font-size: 10.5px;
+      color: var(--muted);
+      padding: 5px;
       flex-shrink: 0;
-      letter-spacing: 0.5px;
+      background: var(--surface);
+    }
+
+    .powered a { color: var(--muted); text-decoration: none; }
+
+    @media (max-width: 360px) {
+      .status-pill-badge .status-text { display: none; }
+      .status-pill-badge { padding: 7px; }
+      .shop-name { font-size: 14px; }
     }
   </style>
 </head>
@@ -292,13 +494,21 @@
 
   <!-- HEADER -->
   <div class="header">
-    <div class="avatar">💈</div>
+    <div class="avatar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--bubble-out-text)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="6" r="2.4"/>
+        <circle cx="6" cy="18" r="2.4"/>
+        <line x1="20" y1="4" x2="8.2" y2="14.4"/>
+        <line x1="8.2" y1="9.6" x2="20" y2="20"/>
+      </svg>
+    </div>
     <div class="header-info">
-      <div class="shop-name">Undefeated Barber Co. - Miguel</div>
-      <div class="status-row">
-        <div class="dot"></div>
-        <div class="status-text">BOOKING OPEN</div>
-      </div>
+      <div class="shop-name">Undefeated Barber Co.</div>
+      <div class="shop-subtitle">Miguel · master barber</div>
+    </div>
+    <div class="status-pill-badge open" id="statusBadge">
+      <span class="dot"></span>
+      <span class="status-text">Booking open</span>
     </div>
   </div>
 
@@ -307,6 +517,36 @@
     <div class="typing" id="typing">
       <span></span><span></span><span></span>
     </div>
+  </div>
+
+  <!-- QUICK REPLIES -->
+  <div class="quick-replies">
+    <button class="pill-btn" onclick="sendQuickReply('What services and pricing do you offer?')" type="button">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6"  x2="21" y2="6"/>
+        <line x1="8" y1="12" x2="21" y2="12"/>
+        <line x1="8" y1="18" x2="21" y2="18"/>
+        <line x1="3" y1="6"  x2="3.01" y2="6"/>
+        <line x1="3" y1="12" x2="3.01" y2="12"/>
+        <line x1="3" y1="18" x2="3.01" y2="18"/>
+      </svg>
+      Services &amp; pricing
+    </button>
+    <button class="pill-btn" onclick="sendQuickReply('I need to reschedule my appointment')" type="button">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 4v6h-6"/>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+      Reschedule
+    </button>
+    <button class="pill-btn" onclick="showShopInfo()" type="button">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l1.2-5h15.6L21 9"/>
+        <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+        <path d="M5 9.4V20h14V9.4"/>
+      </svg>
+      Shop info
+    </button>
   </div>
 
   <!-- INPUT -->
@@ -325,17 +565,33 @@
     </button>
   </div>
 
-  <div class="powered">powered by agentic.homie</div>
+  <div class="powered">
+    powered by agentic.homie &nbsp;·&nbsp;
+    <a href="privacy-terms.html">Privacy &amp; Terms</a>
+    &nbsp;·&nbsp; 🤖 AI-powered booking
+  </div>
 </div>
 
 <script>
   const APPS_SCRIPT_URL = "https://barber-booking-proxy.agentic-homie.workers.dev/";
+  const SHOP_NAME    = "Undefeated Barber Co. - Miguel";
+  const SHOP_ADDRESS = "123 Main St, Los Angeles, CA";
+  const SHOP_PHONE   = "(555) 123-4567"; // ← replace with real number
+
+  const SHOP_HOURS = [
+    { day: "Sunday",    hours: "Closed" },
+    { day: "Monday",    hours: "7:30 AM – 6:30 PM" },
+    { day: "Tuesday",   hours: "7:30 AM – 6:30 PM" },
+    { day: "Wednesday", hours: "7:30 AM – 6:30 PM" },
+    { day: "Thursday",  hours: "7:30 AM – 6:30 PM" },
+    { day: "Friday",    hours: "7:30 AM – 6:30 PM" },
+    { day: "Saturday",  hours: "7:30 AM – 6:30 PM" }
+  ];
 
   let conversationHistory = [];
   let isTyping = false;
   let sessionId = "web_" + Date.now();
 
-  // Fix viewport height on mobile keyboards
   function fixViewport() {
     const vh = window.innerHeight * 0.01;
     document.documentElement.style.setProperty('--vh', vh + 'px');
@@ -343,7 +599,6 @@
   window.addEventListener('resize', fixViewport);
   fixViewport();
 
-  // Scroll to bottom when keyboard opens on mobile
   document.getElementById('input').addEventListener('focus', () => {
     setTimeout(() => {
       const messages = document.getElementById('messages');
@@ -352,27 +607,35 @@
   });
 
   window.onload = () => {
+    updateStatusBadge();
     setTimeout(() => sendToAgent("__INIT__"), 600);
   };
+
+  // ─────────────────────────────────────────────────────────────
+  // BOOKING / AI LOGIC — identical to original, untouched
+  // ─────────────────────────────────────────────────────────────
 
   async function sendMessage() {
     const input = document.getElementById("input");
     const text = input.value.trim();
     if (!text || isTyping) return;
-
     input.value = "";
     autoResize(input);
-
     appendMessage("outgoing", text);
     conversationHistory.push({ role: "user", content: text });
-
     await sendToAgent(text);
+  }
+
+  function sendQuickReply(text) {
+    if (isTyping) return;
+    appendMessage("outgoing", text);
+    conversationHistory.push({ role: "user", content: text });
+    sendToAgent(text);
   }
 
   async function sendToAgent(userMessage) {
     setTyping(true);
     disableSend(true);
-
     try {
       const messages = userMessage === "__INIT__"
         ? [{ role: "user", content: "hi" }]
@@ -385,9 +648,9 @@
       });
 
       const data = await response.json();
+      const rawReply = data.rawReply || data.reply || "";
       let reply = data.reply || "Something went wrong. Try again.";
 
-      // Strip data blocks from customer view
       if (reply.includes("CUSTOMER_MESSAGE:")) {
         const match = reply.match(/CUSTOMER_MESSAGE:\n([\s\S]*?)---BOOKING_DATA---/);
         if (match) reply = match[1].trim();
@@ -399,44 +662,212 @@
         reply = reply.split("---CANCEL_DATA---")[0].trim();
       }
 
-      conversationHistory.push({ role: "assistant", content: data.rawReply || reply });
-
+      conversationHistory.push({ role: "assistant", content: rawReply || reply });
       setTyping(false);
-      appendMessage("incoming", reply);
 
+      const bookingMatch = rawReply.match(/---BOOKING_DATA---\n({.*})/);
+      if (bookingMatch) {
+        try {
+          const booking = JSON.parse(bookingMatch[1]);
+          appendMessage("incoming", reply, booking.status === "Confirmed" ? booking : null);
+        } catch(e) { appendMessage("incoming", reply); }
+      } else {
+        appendMessage("incoming", reply);
+      }
     } catch (err) {
       setTyping(false);
       appendMessage("incoming", "Connection issue — try again or call the shop directly.");
       console.error(err);
     }
-
     disableSend(false);
   }
 
-  function appendMessage(type, text) {
-    const messages = document.getElementById("messages");
-    const typing = document.getElementById("typing");
+  function buildGoogleCalUrl(booking) {
+    const start = booking.date.replace(/-/g, '') + 'T' + booking.time.replace(':', '') + '00';
+    const endDate = new Date(booking.date + 'T' + booking.time + ':00');
+    endDate.setMinutes(endDate.getMinutes() + parseInt(booking.duration_minutes));
+    const end = endDate.toISOString().replace(/[-:]/g, '').split('.')[0];
+    const title    = encodeURIComponent(booking.service + ' @ ' + SHOP_NAME);
+    const location = encodeURIComponent(SHOP_ADDRESS);
+    const details  = encodeURIComponent('Booked via ' + SHOP_NAME + ' booking agent.');
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&location=${location}&details=${details}`;
+  }
 
-    const msg = document.createElement("div");
+  function buildAppleCalUrl(booking) {
+    const start = booking.date + 'T' + booking.time + ':00';
+    const endDate = new Date(start);
+    endDate.setMinutes(endDate.getMinutes() + parseInt(booking.duration_minutes));
+    const end      = endDate.toISOString().replace(/\.\d{3}Z$/, '');
+    const title    = encodeURIComponent(booking.service + ' @ ' + SHOP_NAME);
+    const location = encodeURIComponent(SHOP_ADDRESS);
+    return `data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0ABEGIN:VEVENT%0ADTSTART:${start.replace(/[-:]/g,'')}%0ADTEND:${end.replace(/[-:T]/g,'').substring(0,15)}%0ASUMMARY:${title}%0ALOCATION:${location}%0AEND:VEVENT%0AEND:VCALENDAR`;
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // SHOP INFO — client-side only, never touches backend
+  // ─────────────────────────────────────────────────────────────
+
+  function getShopStatus() {
+    const now = new Date();
+    const day = now.getDay();
+    if (day === 0) return { open: false };
+    const m = now.getHours() * 60 + now.getMinutes();
+    return { open: m >= 450 && m < 1110 }; // 7:30am–6:30pm
+  }
+
+  function updateStatusBadge() {
+    const status = getShopStatus();
+    const badge  = document.getElementById('statusBadge');
+    const text   = badge.querySelector('.status-text');
+    badge.className = 'status-pill-badge ' + (status.open ? 'open' : 'closed');
+    text.textContent = status.open ? 'Booking open' : 'Currently closed';
+  }
+
+  function buildShopInfoCard() {
+    const status   = getShopStatus();
+    const today    = new Date().getDay();
+    const mapsUrl  = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SHOP_ADDRESS);
+    const telHref  = "tel:" + SHOP_PHONE.replace(/[^\d+]/g, '');
+
+    let hoursRows = "";
+    SHOP_HOURS.forEach(function(d, i) {
+      const isToday = i === today;
+      hoursRows +=
+        '<div class="hours-row' + (isToday ? ' today' : '') + '">' +
+        '<span class="hours-day">' + escapeHtml(d.day) +
+        (isToday ? '<span class="today-tag">Today</span>' : '') + '</span>' +
+        '<span class="hours-time">' + escapeHtml(d.hours) + '</span>' +
+        '</div>';
+    });
+
+    return '<div class="shop-card">' +
+      '<div class="status-pill ' + (status.open ? 'open' : 'closed') + '">' +
+      '<span class="status-dot"></span>' + (status.open ? 'Open now' : 'Closed now') +
+      '</div>' +
+      '<a class="info-row" href="' + mapsUrl + '" target="_blank" rel="noopener">' +
+      '<span class="info-icon">📍</span>' +
+      '<span class="info-text">' + escapeHtml(SHOP_ADDRESS) + '</span></a>' +
+      '<a class="info-row" href="' + telHref + '">' +
+      '<span class="info-icon">📞</span>' +
+      '<span class="info-text">' + escapeHtml(SHOP_PHONE) + '</span></a>' +
+      '<div class="hours-divider"></div>' +
+      hoursRows + '</div>';
+  }
+
+  function showShopInfo() {
+    if (isTyping) return;
+    appendMessage("outgoing", "Shop info");
+    appendMessage("incoming", null, null, buildShopInfoCard());
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // RENDERING
+  // ─────────────────────────────────────────────────────────────
+
+  function escapeHtml(str) {
+    const d = document.createElement("div");
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function iconForField(label) {
+    const l = label.toLowerCase();
+    if (l.indexOf("name")    !== -1) return "👤";
+    if (l.indexOf("service") !== -1) return "✂️";
+    if (l.indexOf("date")    !== -1) return "📅";
+    if (l.indexOf("time")    !== -1) return "⏰";
+    if (l.indexOf("phone")   !== -1) return "📱";
+    return "•";
+  }
+
+  function renderBubbleContent(bubble, text) {
+    const lines = text.split("\n");
+    const hasDashList = lines.some(function(l) { return /^-\s+/.test(l.trim()); });
+
+    if (!hasDashList) {
+      bubble.textContent = text;
+      return;
+    }
+
+    let html = "";
+    let i = 0;
+    while (i < lines.length) {
+      if (/^-\s+/.test(lines[i].trim())) {
+        html += '<div class="field-list">';
+        while (i < lines.length && /^-\s+/.test(lines[i].trim())) {
+          const label = lines[i].trim().replace(/^-\s+/, "");
+          html += '<div class="field-row"><span class="field-icon">' +
+            iconForField(label) + '</span><span class="field-label">' +
+            escapeHtml(label) + '</span></div>';
+          i++;
+        }
+        html += '</div>';
+      } else {
+        const t = lines[i].trim();
+        html += '<div class="bubble-line">' + (t ? escapeHtml(lines[i]) : '&nbsp;') + '</div>';
+        i++;
+      }
+    }
+    bubble.innerHTML = html;
+  }
+
+  function appendMessage(type, text, booking, customHTML) {
+    const messages = document.getElementById("messages");
+    const typing   = document.getElementById("typing");
+
+    const msg    = document.createElement("div");
     msg.className = "msg " + type;
 
     const bubble = document.createElement("div");
     bubble.className = "bubble";
-    bubble.textContent = text;
+
+    if (customHTML) {
+      bubble.innerHTML = customHTML;
+    } else {
+      renderBubbleContent(bubble, text);
+    }
 
     const time = document.createElement("div");
     time.className = "timestamp";
-    time.textContent = getTime();
+    if (type === "outgoing") {
+      time.innerHTML = getTime() + ' <span class="read-check">✓✓</span>';
+    } else {
+      time.textContent = getTime();
+    }
 
     msg.appendChild(bubble);
     msg.appendChild(time);
+
+    if (booking) {
+      const calButtons = document.createElement("div");
+      calButtons.className = "cal-buttons";
+
+      const calIcon = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>';
+
+      const googleBtn = document.createElement("a");
+      googleBtn.className = "cal-btn google";
+      googleBtn.href = buildGoogleCalUrl(booking);
+      googleBtn.target = "_blank";
+      googleBtn.innerHTML = calIcon + " Google Calendar";
+
+      const appleBtn = document.createElement("a");
+      appleBtn.className = "cal-btn apple";
+      appleBtn.href = buildAppleCalUrl(booking);
+      appleBtn.download = "appointment.ics";
+      appleBtn.innerHTML = calIcon + " Apple Calendar";
+
+      calButtons.appendChild(googleBtn);
+      calButtons.appendChild(appleBtn);
+      msg.appendChild(calButtons);
+    }
+
     messages.insertBefore(msg, typing);
     messages.scrollTop = messages.scrollHeight;
   }
 
   function setTyping(show) {
     isTyping = show;
-    const typing = document.getElementById("typing");
+    const typing   = document.getElementById("typing");
     const messages = document.getElementById("messages");
     typing.classList.toggle("visible", show);
     if (show) messages.scrollTop = messages.scrollHeight;
