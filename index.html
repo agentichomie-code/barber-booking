@@ -12,7 +12,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
     :root {
-      --bg: #ede9e2;
+      --bg: #ffffff;
       --surface: #ffffff;
       --bubble-in: #e2ded7;
       --border: #d4cfc8;
@@ -521,24 +521,6 @@
 
   <!-- QUICK REPLIES -->
   <div class="quick-replies">
-    <button class="pill-btn" onclick="sendQuickReply('What services and pricing do you offer?')" type="button">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="8" y1="6"  x2="21" y2="6"/>
-        <line x1="8" y1="12" x2="21" y2="12"/>
-        <line x1="8" y1="18" x2="21" y2="18"/>
-        <line x1="3" y1="6"  x2="3.01" y2="6"/>
-        <line x1="3" y1="12" x2="3.01" y2="12"/>
-        <line x1="3" y1="18" x2="3.01" y2="18"/>
-      </svg>
-      Services &amp; pricing
-    </button>
-    <button class="pill-btn" onclick="sendQuickReply('I need to reschedule my appointment')" type="button">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M23 4v6h-6"/>
-        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-      </svg>
-      Reschedule
-    </button>
     <button class="pill-btn" onclick="showShopInfo()" type="button">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 9l1.2-5h15.6L21 9"/>
@@ -575,8 +557,8 @@
 <script>
   const APPS_SCRIPT_URL = "https://barber-booking-proxy.agentic-homie.workers.dev/";
   const SHOP_NAME    = "Undefeated Barber Co. - Miguel";
-  const SHOP_ADDRESS = "Ontario, CA";
-  const SHOP_PHONE   = "(909) 000-1111"; // ← replace with real number
+  const SHOP_ADDRESS = "123 Main St, Los Angeles, CA";
+  const SHOP_PHONE   = "(555) 123-4567"; // ← replace with real number
 
   const SHOP_HOURS = [
     { day: "Sunday",    hours: "Closed" },
